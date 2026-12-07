@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.StackExchange.Redis" Version="17.0.1" />
+    <PackageReference Include="Aspire.Npgsql" Version="17.0.1" />
+    <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="17.0.1" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
+    <PackageReference Include="CommunityToolkit.Aspire.OllamaSharp" Version="17.0.0" />
+    <PackageReference Include="OllamaSharp" Version="5.5.2" />
+	  <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
+    <PackageReference Include="Bogus" Version="35.6.5" />
+
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="6.67.1" />
+    <PackageReference Include="WolverineFx.Postgresql" Version="6.67.1" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.1" />
+
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
+    <PackageReference Include="Serilog.Expressions" Version="5.1.1" />
+
+    <PackageReference Include="Quartz.AspNetCore" Version="4.9.2" />
+    <PackageReference Include="Quartz.Extensions.DependencyInjection" Version="4.9.2" />
+
+    <PackageReference Include="WolverineFx" Version="6.67.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../KKApp.Backend.Core/KKApp.Backend.Core.csproj" />
+    <ProjectReference Include="../KKApp.Backend.Models/KKApp.Backend.Models.csproj" />
+
+
+    <!-- <ProjectReference Include="../../App.Migrations/Migrations.csproj" />
+    <ProjectReference Include="../Core/App.Backend.Core.csproj" />
+    <ProjectReference Include="../Models/App.Backend.Models.csproj" />
+    <ProjectReference Include="../../App.Git/App.Git.Models/App.Git.Models.csproj" />
+    <ProjectReference Include="../../App.ServiceDefaults/App.ServiceDefaults.csproj" /> -->
+  </ItemGroup>
+</Project>

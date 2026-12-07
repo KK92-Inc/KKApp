@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.8.0" />
+    <PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
+    <PackageReference Include="WolverineFx" Version="6.67.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- <ProjectReference Include="../Domain/App.Backend.Domain.csproj" />
+    <ProjectReference Include="../Models/App.Backend.Models.csproj" />
+    <ProjectReference Include="../../App.Git/App.Git.Models/App.Git.Models.csproj" />
+    -->
+    <ProjectReference Include="../KKApp.Backend.Domain/KKApp.Backend.Domain.csproj" />
+    <ProjectReference Include="../KKApp.Backend.Models/KKApp.Backend.Models.csproj" />
+    <ProjectReference Include="../KKApp.Backend.Database/KKApp.Backend.Database.csproj" />
+  </ItemGroup>
+</Project>
