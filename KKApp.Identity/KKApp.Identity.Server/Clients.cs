@@ -42,7 +42,9 @@ public static class Clients
         Scopes.OfflineAccess,
         // Fine grain permissions for scopes
         // Gives us exact details as to what an app can and can't do.
-        .. ApplicationPermissions.All
+        // Session management stays first-party only: a third-party app must never be able
+        // to list or sign out the user's other sessions.
+        .. ApplicationPermissions.All.Where(p => !p.StartsWith("sessions:", StringComparison.Ordinal))
     ];
 
     public static OpenIddictApplicationDescriptor Create(

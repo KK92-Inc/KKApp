@@ -39,6 +39,9 @@
   <ItemGroup>
     <ProjectReference Include="../KKApp.Backend.Core/KKApp.Backend.Core.csproj" />
     <ProjectReference Include="../KKApp.Backend.Models/KKApp.Backend.Models.csproj" />
+    <!-- Shared database + abstractions of the identity provider: read sessions, revoke through the OpenIddict managers. -->
+    <ProjectReference Include="../../KKApp.Identity/KKApp.Identity.Database/KKApp.Identity.Database.csproj" />
+    <ProjectReference Include="../../KKApp.Identity/KKApp.Identity.Abstractions/KKApp.Identity.Abstractions.csproj" />
 
 
     <!-- <ProjectReference Include="../../App.Migrations/Migrations.csproj" />

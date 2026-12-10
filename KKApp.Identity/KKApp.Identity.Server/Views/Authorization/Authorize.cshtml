@@ -1,0 +1,30 @@
+@using Microsoft.Extensions.Primitives
+@model AuthorizeViewModel
+@{
+  ViewData["Title"] = "Authorize";
+}
+
+<h1>@Model.ApplicationName</h1>
+<p>wants to access your account as <strong>@Model.UserName</strong>. It will be able to:</p>
+
+<ul class="scopes">
+  @foreach (var scope in Model.Scopes)
+  {
+    <li>@scope.Description <code>@scope.Name</code></li>
+  }
+</ul>
+
+<form asp-controller="Authorization" asp-action="Authorize" method="post">
+  @* Flow the original request so Accept/Deny can read it back. *@
+  @foreach (var parameter in Context.Request.HasFormContentType
+    ? (IEnumerable<KeyValuePair<string, StringValues>>) Context.Request.Form
+    : Context.Request.Query)
+  {
+    <input type="hidden" name="@parameter.Key" value="@parameter.Value" />
+  }
+
+  <div class="row">
+    <button class="secondary" name="submit.Deny" type="submit" value="Deny">Deny</button>
+    <button name="submit.Accept" type="submit" value="Accept">Allow</button>
+  </div>
+</form>

@@ -1,52 +1,64 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - KKApp.Identity.Server</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/KKApp.Identity.Server.styles.css" asp-append-version="true" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ViewData["Title"] - KKApp</title>
+  <style>
+    :root {
+      --bg: #f4f4f5; --card: #fff; --text: #18181b; --muted: #71717a;
+      --border: #d4d4d8; --accent: #4f46e5; --accent-text: #fff; --error: #dc2626; --ok: #16a34a;
+      color-scheme: light dark;
+    }
+    @@media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b; --card: #18181b; --text: #fafafa; --muted: #a1a1aa;
+        --border: #3f3f46; --accent: #818cf8; --accent-text: #09090b; --error: #f87171; --ok: #4ade80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem;
+      background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { width: 100%; max-width: 26rem; background: var(--card); border: 1px solid var(--border); border-radius: .75rem; padding: 2rem; }
+    .brand { margin: 0 0 1.5rem; font-size: .875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 0 0 1rem; font-size: 1.5rem; }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent); }
+    label { display: block; margin-bottom: .25rem; font-size: .875rem; font-weight: 500; }
+    input:not([type=checkbox]) {
+      width: 100%; margin-bottom: 1rem; padding: .6rem .75rem; font: inherit; color: inherit;
+      background: transparent; border: 1px solid var(--border); border-radius: .5rem;
+    }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .check { display: flex; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+    .check label { margin: 0; font-weight: 400; }
+    button {
+      width: 100%; padding: .65rem 1rem; font: inherit; font-weight: 600; cursor: pointer;
+      color: var(--accent-text); background: var(--accent); border: 1px solid var(--accent); border-radius: .5rem;
+    }
+    button.secondary { color: var(--text); background: transparent; border-color: var(--border); }
+    button.link { width: auto; padding: 0; font-weight: 400; color: var(--accent); background: none; border: 0; text-decoration: underline; }
+    .row { display: flex; gap: .75rem; }
+    .error, .field-validation-error, .validation-summary-errors { color: var(--error); font-size: .875rem; }
+    .ok { color: var(--ok); }
+    .muted { color: var(--muted); font-size: .875rem; }
+    ul.scopes { margin: 0 0 1.5rem; padding-left: 1.25rem; }
+    ul.scopes code, code { color: var(--muted); font-size: .8em; }
+    .codes { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; margin: 0 0 1rem; padding: 1rem; list-style: none; font-family: ui-monospace, monospace; border: 1px dashed var(--border); border-radius: .5rem; }
+    .qr { display: flex; justify-content: center; margin-bottom: 1rem; }
+    .qr svg { background: #fff; border-radius: .5rem; }
+    .key { font-family: ui-monospace, monospace; word-break: break-all; }
+    nav.links { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
+    form + form { margin-top: .75rem; }
+  </style>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">KKApp.Identity.Server</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - KKApp.Identity.Server - <a asp-area="" asp-page="/Privacy">Privacy</a>
-        </div>
-    </footer>
-
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
-    @await RenderSectionAsync("Scripts", required: false)
+  <main>
+    <p class="brand">KKApp</p>
+    @RenderBody()
+  </main>
 </body>
 </html>

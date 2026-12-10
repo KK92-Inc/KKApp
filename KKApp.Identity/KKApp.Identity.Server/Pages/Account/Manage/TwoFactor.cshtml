@@ -1,0 +1,50 @@
+@page
+@model TwoFactorModel
+@{
+  ViewData["Title"] = "Two-factor authentication";
+}
+
+<h1>Two-factor authentication</h1>
+
+@if (Model.RecoveryCodes is { Count: > 0 })
+{
+  <p class="ok">Two-factor authentication is on.</p>
+  <p>Save these recovery codes somewhere safe. Each one works once, and <strong>they are not shown again</strong>.</p>
+  <ul class="codes">
+    @foreach (var code in Model.RecoveryCodes)
+    {
+      <li>@code</li>
+    }
+  </ul>
+}
+else if (Model.IsEnabled)
+{
+  <p class="ok">Two-factor authentication is on.</p>
+  <p class="muted">You have @Model.RecoveryCodesLeft recovery code(s) left.</p>
+
+  <form method="post" asp-page-handler="Regenerate">
+    <button class="secondary" type="submit">Generate new recovery codes</button>
+  </form>
+  <form method="post" asp-page-handler="Disable">
+    <button class="secondary" type="submit">Turn off two-factor authentication</button>
+  </form>
+}
+else
+{
+  <p>Scan this QR code with an authenticator app (1Password, Google Authenticator, Aegis, ...), then enter the code it shows.</p>
+
+  <div class="qr">@Html.Raw(Model.QrCodeSvg)</div>
+  <p class="muted">Can't scan? Enter this key manually:<br /><span class="key">@Model.SharedKey</span></p>
+
+  <form method="post" asp-page-handler="Enable">
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+
+    <label asp-for="Code">Verification code</label>
+    <input asp-for="Code" inputmode="numeric" autocomplete="one-time-code" />
+    <span asp-validation-for="Code" class="field-validation-error"></span>
+
+    <button type="submit">Turn on</button>
+  </form>
+}
+
+<p class="muted" style="margin-top:1rem"><a asp-page="/Index">Back to your account</a></p>

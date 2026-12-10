@@ -8,6 +8,7 @@ using KKApp.Identity.Database;
 using KKApp.Identity.Database.Extensions;
 using KKApp.Identity.Domain;
 using KKApp.Identity.Server;
+using KKApp.Identity.Server.Services;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using static OpenIddict.Abstractions.OpenIddictConstants;
@@ -16,8 +17,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults(false);
 builder.AddNpgsqlDataSource("db");
 builder.Services.AddIdentityDatabase();
+// Razor Pages: login, 2FA, account. MVC views: only the two pages that belong to an OIDC endpoint (consent, logout).
 builder.Services.AddRazorPages();
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<TokenIdentityFactory>();
 builder.Services
     .AddIdentity<ApplicationUser, ApplicationRole>(o =>
     {
@@ -103,10 +106,10 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapStaticAssets();
-app.MapRazorPages()
-   .WithStaticAssets();
+app.MapControllers();
+app.MapRazorPages();
 
 app.Run();

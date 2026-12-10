@@ -1,0 +1,19 @@
+@using Microsoft.Extensions.Primitives
+@{
+  ViewData["Title"] = "Sign out";
+}
+
+<h1>Sign out</h1>
+<p>Do you want to sign out of your KKApp account?</p>
+
+<form asp-controller="Authorization" asp-action="Logout" method="post">
+  @* Flow the request parameters so LogoutPost can redirect back to the client. *@
+  @foreach (var parameter in Context.Request.HasFormContentType
+    ? (IEnumerable<KeyValuePair<string, StringValues>>) Context.Request.Form
+    : Context.Request.Query)
+  {
+    <input type="hidden" name="@parameter.Key" value="@parameter.Value" />
+  }
+
+  <button type="submit">Sign out</button>
+</form>

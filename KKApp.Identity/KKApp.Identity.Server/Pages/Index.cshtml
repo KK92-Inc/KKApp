@@ -1,10 +1,17 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+  ViewData["Title"] = "Account";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Your account</h1>
+<p class="muted">Signed in as @Model.Email</p>
+
+<nav class="links">
+  <a asp-page="/Account/Manage/TwoFactor">Two-factor authentication: <strong>@(Model.TwoFactorEnabled ? "on" : "off")</strong></a>
+  <a asp-page="/Account/Manage/Password">Change password</a>
+</nav>
+
+<form asp-controller="Authorization" asp-action="Logout" method="post">
+  <button class="secondary" type="submit">Sign out</button>
+</form>

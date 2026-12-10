@@ -68,6 +68,10 @@ public static class ApplicationPermissions
     public const string RubricsRead = "rubrics:read";
     public const string RubricsWrite = "rubrics:write";
 
+    // sessions (a user's own sign-ins and connected apps)
+    public const string SessionsDelete = "sessions:delete";
+    public const string SessionsRead = "sessions:read";
+
     // user
     public const string UserProfileAvatarWrite = "user:profile:avatar:write";
     public const string UserProfileRead = "user:profile:read";

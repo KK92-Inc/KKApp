@@ -1,0 +1,19 @@
+@page
+@model LoginWithRecoveryCodeModel
+@{
+  ViewData["Title"] = "Recovery code";
+}
+
+<h1>Recovery code</h1>
+<p class="muted">Enter one of the recovery codes you saved when you turned on two-factor authentication. Each code works once.</p>
+
+<form method="post">
+  <input type="hidden" asp-for="ReturnUrl" />
+  <div asp-validation-summary="ModelOnly" class="error"></div>
+
+  <label asp-for="Input.RecoveryCode">Recovery code</label>
+  <input asp-for="Input.RecoveryCode" autocomplete="off" autofocus />
+  <span asp-validation-for="Input.RecoveryCode" class="field-validation-error"></span>
+
+  <button type="submit">Sign in</button>
+</form>

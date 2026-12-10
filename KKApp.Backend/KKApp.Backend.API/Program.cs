@@ -19,6 +19,7 @@ builder.AddOpenAPI();
 builder.AddApiRateLimiting();
 builder.AddScheduler();
 builder.AddScopes();
+builder.AddIdentityIntegration();
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
